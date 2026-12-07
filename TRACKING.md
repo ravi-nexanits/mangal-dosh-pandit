@@ -46,9 +46,9 @@ All tracking code lives in `index.html`, in the `ANALYTICS` and `ENGAGEMENT EVEN
 ## One-time setup in GA4
 
 1. **Key events** — Admin → Data display → Events (they appear about 24 hours after the first hit). Turn on *Mark as key event* for:
-   - `call_click`
-   - `whatsapp_click`
-   - `generate_lead`
+   - `call_click` (done)
+   - `whatsapp_click` (done)
+   - `generate_lead` (it can only be marked after it has been received once)
 2. **Custom dimensions** — Admin → Data display → Custom definitions → *Create custom dimension*. The scope is **Event** for all of these unless noted. Without them, the parameters are collected but can't be used in reports.
 
    | Dimension name | Event parameter |
@@ -68,7 +68,8 @@ All tracking code lives in `index.html`, in the `ANALYTICS` and `ENGAGEMENT EVEN
 3. **Enhanced measurement** — Admin → Data streams → web stream → Enhanced measurement (gear icon):
    - Turn **off** *Page changes based on browser history events*. The site sends its own page views, so leaving it on can double-count them.
    - Optional: turn off *Scrolls*, because `scroll_depth` gives more detail (25/50/75/90% per page instead of 90% only).
-4. **Google Ads (if used)** — link GA4 to Google Ads (Admin → Product links) and import `call_click`, `whatsapp_click` and `generate_lead` as conversions.
+4. **Google Ads** — done (7 Dec 2026). GA4 is linked to the Ads account *Brajesh vyas* (430-643-4131). `call_click` and `whatsapp_click` are imported from GA4 as **Primary** conversions in the *Contacts* goal (count: One, 90-day click window), so they are used for bidding. When the first real `generate_lead` arrives, mark it as a key event in GA4 and import it into Ads the same way (Goals → Conversions → New conversion → Google Analytics).
+   - Don't also add the Ads conversion tag (AW-17888232610) or install the GTM container GTM-WCCXCMDD on the site. That container fires its own call/WhatsApp conversions and would double-count them.
 5. **Data retention** — Admin → Data collection and modification → Data retention: set event data to 14 months (the Privacy Policy says 14 months).
 
 ## Checking that it works

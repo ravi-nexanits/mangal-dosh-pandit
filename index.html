@@ -3414,6 +3414,7 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
     document.title = (hash === 'home' || !crumb) ? BASE_TITLE : crumb.textContent.trim() + ' — Mangal Kaal Sarp Dosh Ujjain';
     if (lastTrackedPage === hash) return;
     lastTrackedPage = hash;
+    if (window.resetScrollDepth) window.resetScrollDepth();
     try {
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'page_view', {
@@ -3453,8 +3454,90 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
       track('click_whatsapp', base);
     } else if (href.indexOf('mailto:') === 0) {
       track('click_email', base);
+    } else if (href.charAt(0) === '#') {
+      var dest = href.slice(1);
+      if (SERVICE_PAGES.indexOf(dest) !== -1) {
+        // Visitor chose a puja to read about (menu, cards, footer…)
+        track('select_puja', { puja_name: dest, link_location: base.link_location, page_name: page });
+      } else if (dest === 'contact' && a.classList.contains('btn')) {
+        // "Book Your Puja" style buttons that lead to the enquiry form
+        track('cta_click', { cta_destination: 'contact_form', link_location: base.link_location, page_name: page, link_text: base.link_text });
+      }
+    } else if (/^https?:/i.test(href) && a.hostname && a.hostname !== location.hostname) {
+      track('click_external', { link_url: href.slice(0, 200), link_location: base.link_location, page_name: page });
     }
   }, true);
+
+  // ============ ENGAGEMENT EVENTS ============
+  var SERVICE_PAGES = ['mangal-kaal-sarp-dosh', 'mangal-bhat-puja', 'rudrabhishek-puja', 'vedic-puja-anushthan'];
+  function currentPage() { return (location.hash || '#home').replace('#', '') || 'home'; }
+
+  // Scroll depth (25/50/75/90%) — measured per hash page, reset on every page change
+  var scrollMarks = {};
+  window.resetScrollDepth = function() { scrollMarks = {}; };
+  window.addEventListener('scroll', function() {
+    var active = document.querySelector('.page.active');
+    if (!active) return;
+    var total = active.offsetTop + active.offsetHeight - window.innerHeight;
+    if (total <= 0) return;
+    var pct = (window.scrollY / total) * 100;
+    [25, 50, 75, 90].forEach(function(m) {
+      if (pct >= m && !scrollMarks[m]) {
+        scrollMarks[m] = true;
+        track('scroll_depth', { percent_scrolled: m, page_name: currentPage() });
+      }
+    });
+  }, { passive: true });
+
+  // Enquiry form: first interaction
+  var enquiryForm = document.getElementById('enquiryForm');
+  var formStarted = false;
+  if (enquiryForm) {
+    enquiryForm.addEventListener('focusin', function(e) {
+      if (formStarted) return;
+      formStarted = true;
+      track('form_start', { form_name: 'enquiry_form', first_field: (e.target && e.target.name) || '' });
+    });
+  }
+
+  // FAQ question opened
+  document.addEventListener('click', function(e) {
+    var q = e.target.closest && e.target.closest('.faq-q');
+    if (!q) return;
+    setTimeout(function() {
+      var item = q.closest('.faq-item');
+      if (item && item.classList.contains('open')) {
+        track('faq_open', { faq_question: q.textContent.replace(/\s+/g, ' ').trim().slice(0, 100), page_name: currentPage() });
+      }
+    }, 0);
+  });
+
+  // Gallery filter used
+  document.addEventListener('click', function(e) {
+    var f = e.target.closest && e.target.closest('.g-filter');
+    if (f) track('gallery_filter', { filter_name: f.getAttribute('data-filter') });
+  });
+
+  // Language switched by the visitor (not the silent restore on page load)
+  document.addEventListener('click', function(e) {
+    var l = e.target.closest && e.target.closest('.lang-opt, .mobile-lang-opt');
+    if (!l) return;
+    var lang = l.getAttribute('data-lang');
+    track('language_change', { language: lang, link_location: l.classList.contains('mobile-lang-opt') ? 'mobile_menu' : 'header' });
+    try { window.gtag('set', 'user_properties', { site_language: lang }); } catch (err) {}
+  });
+
+  // Mobile menu opened
+  var mbToggleBtn = document.getElementById('mbToggle');
+  if (mbToggleBtn) mbToggleBtn.addEventListener('click', function() { track('menu_open', { page_name: currentPage() }); });
+
+  // Phone number or email copied (people often copy instead of tapping)
+  document.addEventListener('copy', function() {
+    var sel = String(window.getSelection ? window.getSelection() : '');
+    var digits = sel.replace(/\D/g, '');
+    if (digits.indexOf('9303208558') !== -1) track('copy_contact', { contact_type: 'phone', page_name: currentPage() });
+    else if (sel.indexOf('@') !== -1) track('copy_contact', { contact_type: 'email', page_name: currentPage() });
+  });
 
   // ============ HEADER SCROLL + PROGRESS ============
   var header = document.getElementById('siteHeader');
@@ -3576,10 +3659,12 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
 
     if (!name || !phone || !puja) {
       if (errEl) { errEl.textContent = 'Please fill in your name, phone number and select a puja.'; errEl.hidden = false; }
+      if (window.trackEvent) window.trackEvent('form_error', { form_name: 'enquiry_form', error_type: 'missing_required' });
       return false;
     }
     if (!phoneValid) {
       if (errEl) { errEl.textContent = 'Please enter a valid phone number (at least 10 digits).'; errEl.hidden = false; }
+      if (window.trackEvent) window.trackEvent('form_error', { form_name: 'enquiry_form', error_type: 'invalid_phone' });
       f.phone.focus();
       return false;
     }
@@ -3748,18 +3833,21 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
       popup.classList.add('show');
       popup.setAttribute('aria-hidden', 'false');
       try { sessionStorage.setItem('mksd_popup_seen', '1'); } catch(e) {}
+      track('popup_view', { popup_name: 'puja_help_20s', page_name: currentPage() });
     }, 20000);
   }
   var closeP = document.getElementById('popupClose');
-  function hidePopup() {
+  function hidePopup(method) {
+    if (!popup.classList.contains('show')) return;
     popup.classList.remove('show');
     popup.setAttribute('aria-hidden', 'true');
+    track('popup_close', { popup_name: 'puja_help_20s', close_method: typeof method === 'string' ? method : 'close_button' });
   }
-  if (closeP) closeP.addEventListener('click', hidePopup);
+  if (closeP) closeP.addEventListener('click', function() { hidePopup('close_button'); });
   if (popup) {
-    popup.addEventListener('click', function(e) { if (e.target === popup) hidePopup(); });
+    popup.addEventListener('click', function(e) { if (e.target === popup) hidePopup('backdrop'); });
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && popup.classList.contains('show')) hidePopup();
+      if (e.key === 'Escape' && popup.classList.contains('show')) hidePopup('escape_key');
     });
   }
 

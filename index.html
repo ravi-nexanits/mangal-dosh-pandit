@@ -5,7 +5,7 @@
   Copyright (c) 2026 Nexan Tech. All rights reserved.
   Site content and photographs belong to Acharya Brajesh Vyas Ji.
 -->
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9M7MVF50P6"></script>
@@ -20,6 +20,9 @@
 <!-- End Google tag -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Always use the light design, even when the device or Chrome is set to dark mode -->
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FCF7EF">
 <title>Mangal Kaal Sarp Dosh Ujjain — Acharya Brajesh Vyas Ji</title>
 <meta name="description" content="Traditional Vedic Puja & Anushthan in Ujjain — Mangal Kaal Sarp Dosh, Mangal Bhat Puja, Rudrabhishek — under the guidance of Acharya Brajesh Vyas Ji.">
 <link rel="canonical" href="https://mangalkaalsarpdoshujjain.com/">
@@ -173,6 +176,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 body {
   margin: 0;
@@ -183,7 +187,8 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* clip (not hidden) so body does not become a scroll container — keeps the sticky header pinned */
+  overflow-x: clip;
   position: relative;
 }
 /* Subtle premium grain texture — barely perceptible, adds tactile depth */
@@ -1674,6 +1679,39 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
   a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-float svg { animation: none; }
 }
 
+
+/* ============================================
+   NEW LOGO + MOBILE LANGUAGE SWITCH + LIGHT-ONLY
+   ============================================ */
+:root, html, body { color-scheme: only light; }
+.brand-logo { flex-shrink: 0; line-height: 0; }
+.brand-logo img { height: 64px; width: auto; display: block; }
+@media (max-width: 1240px) { .brand-logo img { height: 56px; } }
+@media (max-width: 768px)  { .brand-logo img { height: 50px; } }
+@media (max-width: 380px)  { .brand-logo img { height: 44px; } }
+.mobile-head .brand-logo img { height: 52px; }
+
+.lang-quick {
+  display: none; align-items: center; padding: 3px;
+  border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface);
+}
+.lang-quick-opt {
+  border: 0; background: transparent; cursor: pointer;
+  font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; line-height: 1;
+  color: var(--maroon); padding: 8px 11px; border-radius: 999px; min-height: 34px;
+  transition: background .15s, color .15s;
+}
+.lang-quick-opt[data-lang="hi"] { font-family: var(--font-deva); font-size: 0.85rem; }
+.lang-quick-opt.active { background: var(--maroon); color: #fff; }
+.lang-quick-opt:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+@media (max-width: 1024px) {
+  .lang-quick { display: inline-flex; }
+  .header-inner { justify-content: space-between; gap: 12px; }
+  .header-actions { margin-left: auto; }
+}
+@media (max-width: 380px) {
+  .lang-quick-opt { padding: 7px 9px; font-size: 0.75rem; }
+}
 /* ============================================
    LEGAL / POLICY PAGES
    ============================================ */
@@ -1834,14 +1872,8 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
 <!-- HEADER -->
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
-    <a href="#home" class="brand" aria-label="Mangal Kaalsarp Dosh Ujjain — Home">
-      <div class="brand-mark" aria-hidden="true">
-        <img src="images/brand-mark.png" alt="" width="48" height="48" loading="eager" fetchpriority="high">
-      </div>
-      <div class="brand-text">
-        <span class="brand-name">Mangal Kaalsarp Dosh</span>
-        <span class="brand-sub">Ujjain • Divine Rituals</span>
-      </div>
+    <a href="#home" class="brand brand-logo" aria-label="Mangal Kaal Sarp Dosh Ujjain — Home">
+      <img src="images/logo-mangal-kaal-sarp-dosh.webp" alt="Mangal Kaal Sarp Dosh — महाकाल की नगरी में पारंपरिक वैदिक पूजा" width="2000" height="667" loading="eager" fetchpriority="high">
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#home" class="nav-link" data-nav="home" data-i18n="nav_home">Home</a>
@@ -1875,6 +1907,12 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
           <button class="lang-opt" data-lang="te" role="menuitem">తెలుగు <small>TE</small></button>
         </div>
       </div>
+      <!-- Quick English / Hindi switch — shown in the header on mobile & tablet, where the
+           full language menu is hidden (all six languages stay in the mobile menu) -->
+      <div class="lang-quick notranslate" role="group" aria-label="Choose language" translate="no">
+        <button type="button" class="lang-quick-opt" data-lang="en" lang="en">EN</button>
+        <button type="button" class="lang-quick-opt" data-lang="hi" lang="hi">हिंदी</button>
+      </div>
       <!-- Google Translate engine, kept out of view — the language buttons above drive it
            programmatically, so visitors only ever see the one menu, not a second picker. -->
       <div id="google_translate_element" aria-hidden="true"></div>
@@ -1893,14 +1931,8 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mbMenu" aria-label="Mobile menu">
   <div class="mobile-head">
-    <a href="#home" class="brand" onclick="closeMb()">
-      <div class="brand-mark" aria-hidden="true">
-        <img src="images/brand-mark.png" alt="" width="48" height="48">
-      </div>
-      <div class="brand-text">
-        <span class="brand-name">Mangal Kaalsarp Dosh</span>
-        <span class="brand-sub">Ujjain</span>
-      </div>
+    <a href="#home" class="brand brand-logo" onclick="closeMb()" aria-label="Mangal Kaal Sarp Dosh Ujjain — Home">
+      <img src="images/logo-mangal-kaal-sarp-dosh.webp" alt="Mangal Kaal Sarp Dosh" width="2000" height="667">
     </a>
     <button class="mobile-close" id="mbClose" aria-label="Close menu">
       <svg><use href="#i-x"/></svg>
@@ -3530,10 +3562,10 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
 
   // Language switched by the visitor (not the silent restore on page load)
   document.addEventListener('click', function(e) {
-    var l = e.target.closest && e.target.closest('.lang-opt, .mobile-lang-opt');
+    var l = e.target.closest && e.target.closest('.lang-opt, .mobile-lang-opt, .lang-quick-opt');
     if (!l) return;
     var lang = l.getAttribute('data-lang');
-    track('language_change', { language: lang, link_location: l.classList.contains('mobile-lang-opt') ? 'mobile_menu' : 'header' });
+    track('language_change', { language: lang, link_location: l.classList.contains('mobile-lang-opt') ? 'mobile_menu' : (l.classList.contains('lang-quick-opt') ? 'mobile_header' : 'header') });
     try { window.gtag('set', 'user_properties', { site_language: lang }); } catch (err) {}
   });
 
@@ -3776,7 +3808,7 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
     });
     var cur = document.getElementById('langCurrent');
     if (cur) cur.textContent = dict._label || lang.toUpperCase();
-    document.querySelectorAll('.lang-opt, .mobile-lang-opt').forEach(function(opt) {
+    document.querySelectorAll('.lang-opt, .mobile-lang-opt, .lang-quick-opt').forEach(function(opt) {
       opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
     });
   }
@@ -3823,7 +3855,7 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
     });
   }
   // Mobile menu language buttons (reachable even when the header switcher is hidden)
-  document.querySelectorAll('.mobile-lang-opt').forEach(function(opt) {
+  document.querySelectorAll('.mobile-lang-opt, .lang-quick-opt').forEach(function(opt) {
     opt.addEventListener('click', function() {
       var lang = opt.getAttribute('data-lang');
       applyLang(lang);

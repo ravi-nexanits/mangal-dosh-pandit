@@ -10,8 +10,8 @@ All tracking code lives in `index.html`, in the `ANALYTICS` and `ENGAGEMENT EVEN
 
 | Event | When it fires | Parameters |
 |---|---|---|
-| `click_to_call` | Any phone link is tapped (header, sticky bar, floating button, hero, CTAs, footer, popup, policy pages) | `link_location`, `page_name`, `link_text`, `phone_number` |
-| `click_whatsapp` | Any WhatsApp link is tapped | `link_location`, `page_name`, `link_text` |
+| `call_click` | Any phone link is tapped (header, sticky bar, floating button, hero, CTAs, footer, popup, policy pages) | `link_location`, `page_name`, `link_text`, `phone_number` |
+| `whatsapp_click` | Any WhatsApp link is tapped | `link_location`, `page_name`, `link_text` |
 | `generate_lead` | Enquiry form passes validation and WhatsApp opens with the message | `form_name`, `puja_type`, `lead_channel` |
 | `click_email` | An email link is clicked | `link_location`, `page_name`, `link_text` |
 
@@ -46,8 +46,8 @@ All tracking code lives in `index.html`, in the `ANALYTICS` and `ENGAGEMENT EVEN
 ## One-time setup in GA4
 
 1. **Key events** — Admin → Data display → Events (they appear about 24 hours after the first hit). Turn on *Mark as key event* for:
-   - `click_to_call`
-   - `click_whatsapp`
+   - `call_click`
+   - `whatsapp_click`
    - `generate_lead`
 2. **Custom dimensions** — Admin → Data display → Custom definitions → *Create custom dimension*. The scope is **Event** for all of these unless noted. Without them, the parameters are collected but can't be used in reports.
 
@@ -68,7 +68,7 @@ All tracking code lives in `index.html`, in the `ANALYTICS` and `ENGAGEMENT EVEN
 3. **Enhanced measurement** — Admin → Data streams → web stream → Enhanced measurement (gear icon):
    - Turn **off** *Page changes based on browser history events*. The site sends its own page views, so leaving it on can double-count them.
    - Optional: turn off *Scrolls*, because `scroll_depth` gives more detail (25/50/75/90% per page instead of 90% only).
-4. **Google Ads (if used)** — link GA4 to Google Ads (Admin → Product links) and import `click_to_call`, `click_whatsapp` and `generate_lead` as conversions.
+4. **Google Ads (if used)** — link GA4 to Google Ads (Admin → Product links) and import `call_click`, `whatsapp_click` and `generate_lead` as conversions.
 5. **Data retention** — Admin → Data collection and modification → Data retention: set event data to 14 months (the Privacy Policy says 14 months).
 
 ## Checking that it works

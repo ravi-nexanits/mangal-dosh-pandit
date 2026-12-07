@@ -4,7 +4,7 @@ Website for **Acharya Brajesh Vyas Ji**, offering traditional Vedic pujas in Ujj
 
 **Designed & developed by Nexan Tech.**
 
-Live site: https://mangalkaalsarpdoshujjain.com/
+Live site: https://mangaldoshpandit.com/
 
 ## Overview
 

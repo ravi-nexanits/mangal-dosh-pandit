@@ -1671,6 +1671,88 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
 @media (prefers-reduced-motion: reduce) {
   a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-float svg { animation: none; }
 }
+
+/* ============================================
+   LEGAL / POLICY PAGES
+   ============================================ */
+.legal-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.legal-meta span {
+  font-size: 0.8rem; font-weight: 500; color: var(--maroon);
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 6px 14px; border-radius: 999px;
+}
+.legal-section { padding-top: 56px; }
+.legal-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
+.legal-toc {
+  position: sticky; top: 100px; display: flex; flex-direction: column; gap: 2px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 20px 14px; box-shadow: var(--shadow-1);
+  max-height: calc(100vh - 130px); overflow-y: auto;
+}
+.legal-toc-title {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold-dark); padding: 0 10px 8px;
+}
+.legal-toc-other { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.legal-toc button, .legal-toc a {
+  all: unset; box-sizing: border-box; cursor: pointer; display: block;
+  font-size: 0.86rem; color: var(--text-2); padding: 7px 10px; border-radius: 8px;
+  border-left: 2px solid transparent; line-height: 1.35;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.legal-toc button:hover, .legal-toc a:hover { background: var(--gold-050); color: var(--maroon); }
+.legal-toc button:focus-visible, .legal-toc a:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.legal-toc button.active { color: var(--maroon); font-weight: 600; background: var(--maroon-050); border-left-color: var(--maroon); }
+.legal-body { max-width: 780px; }
+.legal-body .svc-block { scroll-margin-top: 110px; padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--border-soft); }
+.legal-body .svc-block p + p { margin-top: 12px; }
+.legal-body .svc-block a, .legal-summary a { color: var(--maroon); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gold); }
+.legal-summary {
+  background: linear-gradient(135deg, var(--ivory-warm), var(--surface));
+  border: 1px solid var(--border); border-left: 4px solid var(--gold);
+  border-radius: var(--radius-card); padding: 24px 28px; margin-bottom: 44px;
+}
+.legal-summary h3 { font-size: 1.15rem; color: var(--maroon); margin-bottom: 8px; }
+.legal-summary ul { list-style: none; padding: 0; margin: 0; }
+.legal-summary li { position: relative; padding: 6px 0 6px 26px; color: var(--text-2); font-size: 0.95rem; }
+.legal-summary li::before {
+  content: '✓'; position: absolute; left: 0; top: 6px; color: var(--gold-dark); font-weight: 700;
+}
+.legal-table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+.legal-table th, .legal-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border-soft); vertical-align: top; color: var(--text-2); }
+.legal-table th { background: var(--ivory-warm); color: var(--maroon); font-weight: 600; }
+.legal-table tr:last-child td { border-bottom: 0; }
+.legal-table code { font-size: 0.82em; background: var(--gold-050); padding: 1px 5px; border-radius: 4px; }
+.legal-help {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  background: var(--maroon); color: #fff; border-radius: var(--radius-lg); padding: 28px 32px; margin-top: 8px;
+}
+.legal-help h4 { color: #fff; font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 4px; }
+.legal-help p { color: rgba(255,255,255,0.78); margin: 0; font-size: 0.92rem; }
+.legal-help-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.legal-help .btn-primary { background: var(--gold); color: var(--charcoal); }
+.legal-help .btn-primary:hover { background: var(--gold-light); color: var(--charcoal); }
+@media (max-width: 1024px) {
+  .legal-layout { grid-template-columns: 1fr; gap: 28px; }
+  .legal-toc { position: static; max-height: none; }
+  .legal-toc button { display: none; }
+  .legal-toc .legal-toc-title:first-child { display: none; }
+  .legal-toc-other { margin-top: 0; padding-top: 0; border-top: 0; }
+  .legal-toc { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding: 14px; }
+  .legal-toc-other { padding: 0 6px 0 4px; width: 100%; }
+  .legal-toc a { border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; }
+  .legal-body { max-width: none; }
+}
+@media (max-width: 600px) {
+  .legal-summary { padding: 20px; }
+  .legal-help { padding: 24px 20px; }
+  .legal-help-actions, .legal-help-actions .btn { width: 100%; justify-content: center; }
+}
+@media print {
+  .site-header, .top-strip, .footer, .m-cta, .call-float, .wa-float, .legal-toc, .legal-help, .scroll-progress { display: none !important; }
+  .legal-layout { display: block; }
+}
 </style>
 </head>
 <body>
@@ -1688,7 +1770,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   "description": "Traditional Vedic Pujas, Anushthans and spiritual guidance in Ujjain under Acharya Brajesh Vyas Ji.",
   "url": "https://mangalkaalsarpdoshujjain.com/",
   "telephone": "+919303208558",
-  "email": "info@mangaldoshpandit.com",
+  "email": "vyasbrajesh297@gmail.com",
   "founder": { "@type": "Person", "name": "Acharya Brajesh Vyas Ji" },
   "address": {
     "@type": "PostalAddress",
@@ -2669,7 +2751,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <svg class="btn-icon"><use href="#i-check"/></svg> Thank you — your enquiry has been prepared. Complete sending it on WhatsApp to reach Pandit Ji.
           </div>
           <button type="submit" id="formSubmitBtn" class="btn btn-primary btn-lg form-submit"><svg class="btn-icon"><use href="#i-wa"/></svg> Send Enquiry on WhatsApp</button>
-          <p class="form-alt" style="margin-top:14px;text-align:center;font-size:0.9rem;color:var(--text-2)">Or call Pandit Ji directly: <a href="tel:+919303208558" style="font-weight:700;color:var(--maroon)">+91 93032 08558</a></p>
+          <p style="margin-top:12px;text-align:center;font-size:0.8rem;color:var(--text-3)">By sending an enquiry you agree to our <a href="#privacy-policy" style="color:var(--maroon);text-decoration:underline">Privacy Policy</a> and <a href="#terms-conditions" style="color:var(--maroon);text-decoration:underline">Terms</a>.</p>
+          <p class="form-alt" style="margin-top:10px;text-align:center;font-size:0.9rem;color:var(--text-2)">Or call Pandit Ji directly: <a href="tel:+919303208558" style="font-weight:700;color:var(--maroon)">+91 93032 08558</a></p>
         </form>
       </div>
     </div>
@@ -2679,76 +2762,165 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ============================================
      PAGE: PRIVACY POLICY
      ============================================ -->
-<main class="page" id="page-privacy-policy" data-page="privacy-policy">
+<main class="page legal-page" id="page-privacy-policy" data-page="privacy-policy">
   <section class="page-hero">
     <div class="wrap">
       <div class="crumb"><a href="#home">Home</a><svg><use href="#i-arrow"/></svg><span>Privacy Policy</span></div>
       <div class="eyebrow eyebrow-center">Legal</div>
       <h2>Privacy Policy</h2>
-      <p class="lede">How Mangal Kaal Sarp Dosh Ujjain collects, uses and protects the information you share with us. Last updated: 23 September 2026.</p>
+      <p class="lede">How Mangal Kaal Sarp Dosh Ujjain collects, uses and protects the information you share with us when you visit this website, call or message Acharya Brajesh Vyas Ji.</p>
+      <div class="legal-meta"><span>Last updated: 7 December 2026</span><span>Applies to: mangalkaalsarpdoshujjain.com</span></div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap-narrow">
-      <div class="svc-block">
-        <h3>Introduction</h3>
-        <p>This Privacy Policy explains how information is collected and used on this website, operated for Acharya Brajesh Vyas Ji's Vedic puja and consultation services in Ujjain. By using this website, you agree to the practices described here.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Information We Collect</h3>
-        <p>We only collect information you choose to give us. This happens in two ways:</p>
-        <ul>
-          <li><strong>Contact / callback form:</strong> name, phone number, city, selected puja, preferred date and any message you write.</li>
-          <li><strong>WhatsApp or phone enquiries:</strong> whatever you share directly with Acharya Ji when you message or call.</li>
-        </ul>
-        <p>We do not use payment forms, account logins or tracking pixels, so no financial or account information is ever collected through this website.</p>
-      </div>
-      <div class="svc-block">
-        <h3>How We Use Your Information</h3>
-        <p>Information submitted through the contact form is used only to respond to your enquiry and, if you wish to proceed, to arrange your puja — for example, confirming a suitable date or understanding which service you need. We do not use your information for advertising or send unsolicited marketing messages.</p>
-      </div>
-      <div class="svc-block">
-        <h3>How the Contact Form Works</h3>
-        <p>The "Request a Callback" form does not submit to a server or database. When you press submit, your details are formatted into a message and opened in WhatsApp, addressed to Acharya Ji's number, for you to review and send yourself. You remain in control of what is actually sent, and it goes directly to Acharya Ji's own WhatsApp — not to any third party.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Cookies &amp; Local Browser Storage</h3>
-        <p>This website stores a small amount of information directly in your browser (not on our servers) to make your visit smoother:</p>
-        <ul>
-          <li>Your selected display language, so it's remembered on your next visit.</li>
-          <li>Whether you've already seen the one-time enquiry pop-up, so it doesn't repeat every visit.</li>
-        </ul>
-        <p>You can clear this at any time through your browser's settings; doing so has no effect on any enquiry you've already sent us.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Third-Party Services</h3>
-        <p>Two third-party services are used on this website:</p>
-        <ul>
-          <li><strong>WhatsApp (Meta):</strong> used to carry enquiry messages you choose to send. WhatsApp's own privacy policy governs how it handles that message.</li>
-          <li><strong>Google Translate:</strong> if you choose a language other than English, page content is translated by Google's translation service, which is subject to Google's own privacy policy.</li>
-        </ul>
-        <p>We do not control, and are not responsible for, how these third parties separately handle data once it reaches their platforms.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Data Sharing</h3>
-        <p>We do not sell, rent or trade your information to anyone. Information you share is used solely to respond to you and, where relevant, to arrange your puja with Acharya Ji.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Children's Privacy</h3>
-        <p>This website is intended for adult visitors making enquiries on their own or their family's behalf. It is not directed at children, and we do not knowingly collect information from children.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Your Rights</h3>
-        <p>You can ask us at any time what information we hold about you from your past enquiries, or ask us to delete it. Contact us using the details below and we will respond as soon as we can.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Changes to This Policy</h3>
-        <p>We may update this Privacy Policy from time to time to reflect changes to the website or applicable law. The "Last updated" date at the top of this page will always reflect the latest version.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Contact Us</h3>
-        <p>For any privacy-related question, reach us at <a href="mailto:info@mangaldoshpandit.com">info@mangaldoshpandit.com</a> or <a href="tel:+919303208558">+91 93032 08558</a>.</p>
-      </div>
+  <section class="section legal-section">
+    <div class="wrap legal-layout">
+      <aside class="legal-toc" aria-label="On this page">
+        <div class="legal-toc-title">On this page</div>
+        <button type="button" data-target="pp-1">1. Who we are</button>
+        <button type="button" data-target="pp-2">2. Information we collect</button>
+        <button type="button" data-target="pp-3">3. How we use it</button>
+        <button type="button" data-target="pp-4">4. How the enquiry form works</button>
+        <button type="button" data-target="pp-5">5. Cookies &amp; analytics</button>
+        <button type="button" data-target="pp-6">6. Third-party services</button>
+        <button type="button" data-target="pp-7">7. Sharing of information</button>
+        <button type="button" data-target="pp-8">8. Data retention &amp; security</button>
+        <button type="button" data-target="pp-9">9. Your rights</button>
+        <button type="button" data-target="pp-10">10. Children</button>
+        <button type="button" data-target="pp-11">11. Changes &amp; contact</button>
+        <div class="legal-toc-title legal-toc-other">Other policies</div>
+        <a href="#terms-conditions">Terms &amp; Conditions</a>
+        <a href="#refund-policy">Refund &amp; Cancellation</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </aside>
+      <article class="legal-body">
+        <div class="legal-summary">
+          <h3>In short</h3>
+          <ul>
+            <li>We only collect what you choose to share with us: your name, phone number and puja details.</li>
+            <li>We do not take payments on this website, and we never sell your information.</li>
+            <li>We use Google Analytics and Google Tag Manager to see how visitors use the site, which places cookies in your browser.</li>
+            <li>You can ask us at any time to see, correct or delete your details.</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="pp-1">
+          <h3>1. Who We Are</h3>
+          <p>This website, <strong>mangalkaalsarpdoshujjain.com</strong> ("Website"), presents the traditional Vedic puja, anushthan and consultation services of Acharya Brajesh Vyas Ji, based at Mangaldham, near Mangalnath Mandir, Ankpat Marg, Ujjain, Madhya Pradesh 456010, India ("we", "us", "our").</p>
+          <p>For the purposes of India's Digital Personal Data Protection Act, 2023, we are the "Data Fiduciary" for the personal information you share with us. By using this Website, you agree to the practices described in this Privacy Policy.</p>
+        </div>
+
+        <div class="svc-block" id="pp-2">
+          <h3>2. Information We Collect</h3>
+          <p><strong>Information you give us:</strong></p>
+          <ul>
+            <li><strong>Enquiry form:</strong> your name, phone number, city, the puja you're interested in, a preferred date and any message you write.</li>
+            <li><strong>WhatsApp, phone calls and email:</strong> whatever you choose to tell Acharya Ji, which may include birth details (date, time and place of birth), family names or gotra needed to perform a puja or consultation.</li>
+          </ul>
+          <p><strong>Information collected automatically:</strong> when you browse the Website, analytics tools record technical information such as the pages you view, the buttons you click (for example "Call Now" or "WhatsApp"), your approximate location (city/region), device type, browser, the website that referred you and the time of your visit. This information does not tell us your name or phone number.</p>
+          <p>We do not collect payment card details, bank details, passwords or government ID numbers through this Website.</p>
+        </div>
+
+        <div class="svc-block" id="pp-3">
+          <h3>3. How We Use Your Information</h3>
+          <ul>
+            <li>To reply to your enquiry, call you back and understand which puja or consultation you need.</li>
+            <li>To arrange a puja you decide to book: confirming the date, muhurat, samagri and other preparations.</li>
+            <li>To perform the puja or consultation itself, where details such as names, gotra or birth details are required by the ritual.</li>
+            <li>To understand how visitors use the Website so we can improve its content and layout, and to measure whether our online advertising leads to enquiries.</li>
+            <li>To meet legal obligations, if any apply.</li>
+          </ul>
+          <p>We do not send unsolicited promotional messages. We will only message you about your own enquiry or booking, unless you ask to receive festival or muhurat updates.</p>
+        </div>
+
+        <div class="svc-block" id="pp-4">
+          <h3>4. How the Enquiry Form Works</h3>
+          <p>The enquiry form on our Contact page does not send your details to a server or database. When you press "Send Enquiry on WhatsApp", your details are formatted into a message and opened in WhatsApp, addressed to Acharya Ji's number (+91 93032 08558). You can review and edit the message before you send it, and nothing is shared until you press send in WhatsApp yourself.</p>
+          <p>We record only that the form was submitted and which puja was selected, as an anonymous analytics event. Your name, phone number and message are not sent to our analytics tools.</p>
+        </div>
+
+        <div class="svc-block" id="pp-5">
+          <h3>5. Cookies, Local Storage &amp; Analytics</h3>
+          <p>Cookies are small text files that a website stores in your browser. We use them as follows:</p>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead><tr><th>Name / service</th><th>Purpose</th><th>Duration</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Google Analytics 4</strong> (<code>_ga</code>, <code>_ga_*</code>)</td><td>Counts visits and measures how pages and buttons are used, anonymously.</td><td>Up to 2 years</td></tr>
+                <tr><td><strong>Google Tag Manager</strong></td><td>Loads and manages our measurement and advertising tags. It may load Google Ads conversion tags that set their own cookies.</td><td>Per tag</td></tr>
+                <tr><td><strong>Google Translate</strong> (<code>googtrans</code>)</td><td>Remembers the language you selected for the translated page.</td><td>Session</td></tr>
+                <tr><td><code>mksd_lang</code> (local storage)</td><td>Remembers your chosen display language.</td><td>Until cleared</td></tr>
+                <tr><td><code>mksd_popup_seen</code> (session storage)</td><td>Stops the enquiry pop-up from appearing again during your visit.</td><td>Until the tab is closed</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>You can block or delete cookies in your browser's settings, and you can opt out of Google Analytics using Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">browser opt-out add-on</a>. You can control Google ad personalisation at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ad Settings</a>. Blocking cookies does not stop the Website from working.</p>
+        </div>
+
+        <div class="svc-block" id="pp-6">
+          <h3>6. Third-Party Services</h3>
+          <p>The Website uses the following third-party services. Each one handles data under its own privacy policy, which we do not control:</p>
+          <ul>
+            <li><strong>WhatsApp (Meta Platforms):</strong> carries messages you choose to send us. <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Privacy Policy</a></li>
+            <li><strong>Google Analytics, Google Tag Manager, Google Translate and Google Fonts (Google LLC):</strong> analytics, tag management, page translation and fonts. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a></li>
+            <li><strong>Your phone carrier:</strong> handles phone calls you make to us.</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="pp-7">
+          <h3>7. Sharing of Information</h3>
+          <p>We do not sell, rent or trade your personal information. We share it only:</p>
+          <ul>
+            <li>With pandits or assistants who help Acharya Ji perform your puja, and only the details they need to do so (such as names and gotra for a sankalp).</li>
+            <li>With the service providers listed above, as part of how they operate.</li>
+            <li>When required by law, or to protect our rights or the safety of others.</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="pp-8">
+          <h3>8. Data Retention &amp; Security</h3>
+          <p>Enquiry messages and call records are kept on Acharya Ji's phone and WhatsApp account only for as long as needed to respond to you, perform your puja and stay in touch about it. If you ask, we will delete them sooner. Google Analytics data is kept for the period set in our analytics account (14 months by default) and then deleted automatically.</p>
+          <p>We take reasonable care to protect the information you share, for example by keeping devices locked and limiting who can see your details. No method of sending or storing information online is completely secure, though, so we cannot guarantee absolute security.</p>
+        </div>
+
+        <div class="svc-block" id="pp-9">
+          <h3>9. Your Rights</h3>
+          <p>Under applicable Indian law, including the Digital Personal Data Protection Act, 2023, you can:</p>
+          <ul>
+            <li>Ask what personal information we hold about you and how it is used.</li>
+            <li>Ask us to correct or update inaccurate information.</li>
+            <li>Ask us to delete your information, or withdraw consent you've given us.</li>
+            <li>Raise a complaint (grievance) with us and receive a response.</li>
+            <li>Nominate another person to exercise these rights for you in the event of death or incapacity.</li>
+          </ul>
+          <p>To use any of these rights, contact us using the details in section 11. We aim to respond within 7 working days. If you're not satisfied with our response, you can contact the Data Protection Board of India once it is operational.</p>
+        </div>
+
+        <div class="svc-block" id="pp-10">
+          <h3>10. Children's Privacy</h3>
+          <p>This Website is meant for adults making enquiries for themselves or their families. If a puja is arranged for a child, details about the child should be shared by a parent or guardian. We do not knowingly collect information directly from children under 18.</p>
+        </div>
+
+        <div class="svc-block" id="pp-11">
+          <h3>11. Changes to This Policy &amp; Contact / Grievance Officer</h3>
+          <p>We may update this Privacy Policy from time to time. The "Last updated" date at the top of this page shows when it was last changed. If you keep using the Website after a change, you accept the updated policy.</p>
+          <p><strong>Grievance Officer:</strong> Acharya Brajesh Vyas Ji<br>
+          Mangaldham, Near Mangalnath Mandir, Ankpat Marg, Ujjain, MP 456010<br>
+          Phone / WhatsApp: <a href="tel:+919303208558">+91 93032 08558</a><br>
+          Email: <a href="mailto:vyasbrajesh297@gmail.com">vyasbrajesh297@gmail.com</a><br>
+          Hours: Mon–Sun, 9 AM – 8 PM IST</p>
+        </div>
+
+        <div class="legal-help">
+          <div>
+            <h4>Questions about your information?</h4>
+            <p>Speak to Acharya Ji directly, Mon–Sun, 9 AM – 8 PM IST.</p>
+          </div>
+          <div class="legal-help-actions">
+            <a href="tel:+919303208558" class="btn btn-primary"><svg class="btn-icon"><use href="#i-phone"/></svg> Call +91 93032 08558</a>
+            <a href="https://wa.me/919303208558?text=Namaste%20Pandit%20Ji%2C%20I%20have%20a%20question%20about%20the%20privacy%20policy." class="btn btn-wa" target="_blank" rel="noopener"><svg class="btn-icon"><use href="#i-wa"/></svg> WhatsApp</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 </main>
@@ -2756,41 +2928,128 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ============================================
      PAGE: REFUND POLICY
      ============================================ -->
-<main class="page" id="page-refund-policy" data-page="refund-policy">
+<main class="page legal-page" id="page-refund-policy" data-page="refund-policy">
   <section class="page-hero">
     <div class="wrap">
       <div class="crumb"><a href="#home">Home</a><svg><use href="#i-arrow"/></svg><span>Refund Policy</span></div>
       <div class="eyebrow eyebrow-center">Legal</div>
       <h2>Refund &amp; Cancellation Policy</h2>
-      <p class="lede">How booking, payment, rescheduling and refund matters are handled for puja services. Last updated: 23 September 2026.</p>
+      <p class="lede">How booking, payment, rescheduling, cancellation and refunds work for puja and consultation services with Acharya Brajesh Vyas Ji.</p>
+      <div class="legal-meta"><span>Last updated: 7 December 2026</span><span>Applies to: all puja &amp; consultation bookings</span></div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap-narrow">
-      <div class="svc-block">
-        <h3>This Website Does Not Process Payments</h3>
-        <p>Mangal Kaal Sarp Dosh Ujjain does not accept online payments, deposits or bookings through this website. There is no payment gateway, checkout or card form anywhere on this site. Every puja is discussed, arranged and paid for directly with Acharya Brajesh Vyas Ji, over WhatsApp or phone, before or on the day of the service.</p>
-      </div>
-      <div class="svc-block">
-        <h3>How Payment Is Actually Arranged</h3>
-        <p>Once you enquire — via the contact form, WhatsApp or a phone call — Acharya Ji will discuss the puja, the samagri (materials) involved and the applicable dakshina/fees directly with you. Any payment is made directly to Acharya Ji or his team, through whichever method you both agree on at that time. This website is not involved in that transaction and does not hold, process or store any payment.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Cancellations &amp; Rescheduling</h3>
-        <p>If your plans change after booking a puja, contact Acharya Ji directly on WhatsApp or by phone as early as possible. Because pujas often involve advance preparation of samagri and, for some rituals, coordination with a temple or muhurat timing, cancellation or rescheduling terms are discussed and agreed with Acharya Ji individually for each booking — they are not fixed in advance on this website.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Refunds</h3>
-        <p>Since payments are made directly to Acharya Ji rather than through this website, any refund — full, partial or none, depending on the circumstances (such as materials already purchased or preparations already made) — is agreed directly between you and Acharya Ji. We encourage discussing your specific situation with him as soon as possible so a fair arrangement can be reached.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Nature of the Service</h3>
-        <p>Traditional Vedic puja is performed with sincerity and according to prescribed विधि-विधान. As with any traditional spiritual practice, outcomes are a matter of faith and are not something this website or Acharya Ji can guarantee — this is separate from, and does not affect, the booking and payment terms described above.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Questions About a Booking</h3>
-        <p>For any question about an existing or upcoming booking, payment or a request to reschedule or cancel, please contact Acharya Ji directly at <a href="tel:+919303208558">+91 93032 08558</a> (WhatsApp or call) or <a href="mailto:vyasbrajesh297@gmail.com">vyasbrajesh297@gmail.com</a>.</p>
-      </div>
+  <section class="section legal-section">
+    <div class="wrap legal-layout">
+      <aside class="legal-toc" aria-label="On this page">
+        <div class="legal-toc-title">On this page</div>
+        <button type="button" data-target="rp-1">1. No online payments</button>
+        <button type="button" data-target="rp-2">2. How booking works</button>
+        <button type="button" data-target="rp-3">3. Payment</button>
+        <button type="button" data-target="rp-4">4. Rescheduling</button>
+        <button type="button" data-target="rp-5">5. Cancellation by you</button>
+        <button type="button" data-target="rp-6">6. Cancellation by us</button>
+        <button type="button" data-target="rp-7">7. Refunds</button>
+        <button type="button" data-target="rp-8">8. Non-refundable cases</button>
+        <button type="button" data-target="rp-9">9. Nature of the service</button>
+        <button type="button" data-target="rp-10">10. Contact</button>
+        <div class="legal-toc-title legal-toc-other">Other policies</div>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#terms-conditions">Terms &amp; Conditions</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </aside>
+      <article class="legal-body">
+        <div class="legal-summary">
+          <h3>In short</h3>
+          <ul>
+            <li>This Website does not take payments. Every booking and payment is agreed directly with Acharya Ji.</li>
+            <li>Need to change your date? Tell us as early as possible and we'll help you find a new muhurat.</li>
+            <li>Refunds depend on how much preparation has already been done, and are agreed fairly, case by case.</li>
+            <li>If we cannot perform a puja we've confirmed, you can choose a new date or a refund of the amount you paid.</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="rp-1">
+          <h3>1. This Website Does Not Process Payments</h3>
+          <p>There is no payment gateway, checkout or card form on this Website, and no money is collected through it. Every puja is discussed, confirmed and paid for directly with Acharya Brajesh Vyas Ji or his team, over WhatsApp, a phone call or in person.</p>
+          <p><strong>Be careful:</strong> we will only ever ask you to pay after speaking with you from our official number, <a href="tel:+919303208558">+91 93032 08558</a>. If anyone else asks for payment in Acharya Ji's name, please check with us on this number first.</p>
+        </div>
+
+        <div class="svc-block" id="rp-2">
+          <h3>2. How a Booking Works</h3>
+          <ul>
+            <li><strong>Enquiry:</strong> you contact us through the form, WhatsApp or a call. This is not yet a booking.</li>
+            <li><strong>Consultation:</strong> Acharya Ji understands your requirement and suggests a suitable puja, date and muhurat.</li>
+            <li><strong>Confirmation:</strong> the puja is confirmed once you and Acharya Ji agree on the date, samagri, dakshina and any advance payment.</li>
+            <li><strong>Puja:</strong> the puja is performed on the agreed date, in person in Ujjain or as otherwise agreed.</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="rp-3">
+          <h3>3. Payment</h3>
+          <p>The dakshina, samagri cost and any other charges are explained to you before you confirm. Acharya Ji may ask for an advance to arrange samagri, book pandits and make preparations, with the balance paid on or before the day of the puja. Payment is made directly to Acharya Ji or his team by a method you both agree on, such as UPI, bank transfer or cash. Please keep your payment receipt or transaction ID.</p>
+        </div>
+
+        <div class="svc-block" id="rp-4">
+          <h3>4. Rescheduling</h3>
+          <p>If you can't attend on the confirmed date, please inform us on WhatsApp or by phone as early as possible, ideally at least 48 hours before the puja. We will try our best to move your booking to another suitable date and muhurat at no extra charge. Some pujas can only be performed on particular tithis or muhurats, so the new date depends on the panchang and on availability.</p>
+          <p>If you ask to reschedule with less than 24 hours' notice, the cost of any samagri already bought may need to be paid again.</p>
+        </div>
+
+        <div class="svc-block" id="rp-5">
+          <h3>5. Cancellation by You</h3>
+          <p>You may cancel a confirmed puja by informing Acharya Ji directly on WhatsApp or by phone. Please tell us the reason, so that we can suggest rescheduling if that would help instead. How much is refunded depends on when you cancel and how much preparation has already been done (see sections 7 and 8).</p>
+        </div>
+
+        <div class="svc-block" id="rp-6">
+          <h3>6. Cancellation or Changes by Us</h3>
+          <p>Very occasionally, a confirmed puja may have to be postponed because of unavoidable circumstances, such as temple restrictions, illness, natural events or government orders. If this happens, we will tell you as soon as possible and you can choose either a new date at no extra cost or a full refund of the amount you paid.</p>
+        </div>
+
+        <div class="svc-block" id="rp-7">
+          <h3>7. Refunds</h3>
+          <p>Because every puja involves its own preparation, refunds are agreed directly with Acharya Ji in a fair way, based on these general principles:</p>
+          <ul>
+            <li><strong>Cancelled before any preparation has begun:</strong> the advance is normally refunded in full.</li>
+            <li><strong>Cancelled after samagri has been bought or pandits arranged:</strong> the advance is refunded after deducting the cost already spent.</li>
+            <li><strong>Cancelled by us (section 6):</strong> full refund of the amount you paid, if you don't want a new date.</li>
+          </ul>
+          <p>Approved refunds are sent back through the original payment method, or another method you agree on, normally within 7 working days of approval.</p>
+        </div>
+
+        <div class="svc-block" id="rp-8">
+          <h3>8. When a Refund Is Not Possible</h3>
+          <ul>
+            <li>After a puja, havan or anushthan has started or been completed.</li>
+            <li>When you don't attend at the confirmed time without telling us (a no-show), as the preparations will already have been made.</li>
+            <li>For a consultation or kundali reading that has already been given.</li>
+            <li>Because of dissatisfaction with the spiritual outcome, since outcomes cannot be guaranteed (see section 9).</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="rp-9">
+          <h3>9. Nature of the Service</h3>
+          <p>Every puja is performed with sincerity, श्रद्धा and the prescribed विधि-विधान. As with any spiritual practice, results are a matter of faith and cannot be guaranteed. Refunds are therefore based only on the booking and preparation terms above, not on perceived results. Please read our <a href="#disclaimer">Disclaimer</a> for more.</p>
+        </div>
+
+        <div class="svc-block" id="rp-10">
+          <h3>10. Contact for Bookings, Changes &amp; Refunds</h3>
+          <p>To reschedule, cancel or ask about a refund, contact Acharya Ji directly. Please include your name, puja date and payment reference.</p>
+          <p>Phone / WhatsApp: <a href="tel:+919303208558">+91 93032 08558</a><br>
+          Email: <a href="mailto:vyasbrajesh297@gmail.com">vyasbrajesh297@gmail.com</a><br>
+          Hours: Mon–Sun, 9 AM – 8 PM IST</p>
+        </div>
+
+        <div class="legal-help">
+          <div>
+            <h4>Need to change a booking?</h4>
+            <p>The earlier you tell us, the easier it is to find a new muhurat.</p>
+          </div>
+          <div class="legal-help-actions">
+            <a href="tel:+919303208558" class="btn btn-primary"><svg class="btn-icon"><use href="#i-phone"/></svg> Call +91 93032 08558</a>
+            <a href="https://wa.me/919303208558?text=Namaste%20Pandit%20Ji%2C%20I%20would%20like%20to%20reschedule%20or%20cancel%20my%20puja%20booking." class="btn btn-wa" target="_blank" rel="noopener"><svg class="btn-icon"><use href="#i-wa"/></svg> WhatsApp</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 </main>
@@ -2798,61 +3057,232 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ============================================
      PAGE: TERMS & CONDITIONS
      ============================================ -->
-<main class="page" id="page-terms-conditions" data-page="terms-conditions">
+<main class="page legal-page" id="page-terms-conditions" data-page="terms-conditions">
   <section class="page-hero">
     <div class="wrap">
       <div class="crumb"><a href="#home">Home</a><svg><use href="#i-arrow"/></svg><span>Terms &amp; Conditions</span></div>
       <div class="eyebrow eyebrow-center">Legal</div>
       <h2>Terms &amp; Conditions</h2>
-      <p class="lede">The terms that apply when you use this website or enquire about a puja. Last updated: 23 September 2026.</p>
+      <p class="lede">The terms that apply when you use this Website or enquire about and book a puja or consultation with Acharya Brajesh Vyas Ji.</p>
+      <div class="legal-meta"><span>Last updated: 7 December 2026</span><span>Governing law: India</span></div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap-narrow">
-      <div class="svc-block">
-        <h3>Acceptance of Terms</h3>
-        <p>By using this website, you agree to these Terms &amp; Conditions. If you do not agree, please do not use the website — you are always welcome to contact Acharya Ji directly by phone instead.</p>
-      </div>
-      <div class="svc-block">
-        <h3>About This Website</h3>
-        <p>This website is an informational and enquiry platform for the traditional Vedic puja and consultation services offered by Acharya Brajesh Vyas Ji in Ujjain, Madhya Pradesh. It describes the services offered — including Mangal Kaal Sarp Dosh Nivaran, Mangal Bhat Puja, Rudrabhishek and other Vedic puja &amp; anushthan — and lets visitors reach Acharya Ji to enquire or book.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Enquiries &amp; Bookings</h3>
-        <p>Submitting the contact form, messaging on WhatsApp or calling the number listed on this website is an enquiry, not a confirmed booking. A puja is confirmed only once you and Acharya Ji have directly agreed on the date, requirements and payment. See our <a href="#refund-policy">Refund &amp; Cancellation Policy</a> for how payment and cancellation are handled.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Nature of Vedic Puja Services</h3>
-        <p>Pujas and anushthans on this website are described as traditional Vedic practices performed with श्रद्धा and prescribed विधि-विधान. They reflect a spiritual tradition and belief system. We do not claim, promise or guarantee any specific outcome, result or benefit from any puja, and no statement on this website should be understood as a guarantee.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Accuracy of Information</h3>
-        <p>We try to keep service descriptions, contact details and content on this website accurate and up to date. If you notice anything that looks outdated or incorrect, please let us know so we can correct it.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Intellectual Property</h3>
-        <p>The text, photographs, logo and design of this website belong to Mangal Kaal Sarp Dosh Ujjain / Acharya Brajesh Vyas Ji unless otherwise noted. Please don't copy or reuse them elsewhere without permission.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Third-Party Services</h3>
-        <p>This website links out to WhatsApp for messaging and uses Google Translate for optional language translation. Your use of those services is subject to their own respective terms, which are outside our control.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Limitation of Liability</h3>
-        <p>This website and its content are provided as-is, to the best of our ability, without further warranty. To the extent permitted by law, Acharya Brajesh Vyas Ji and this website are not liable for indirect or consequential loss arising from use of the website, though this does not limit any liability that cannot be excluded under Indian law.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Governing Law</h3>
-        <p>These Terms are governed by the laws of India, and any dispute will be subject to the jurisdiction of the courts at Ujjain, Madhya Pradesh.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Changes to These Terms</h3>
-        <p>We may update these Terms from time to time. The "Last updated" date at the top of this page reflects the latest version.</p>
-      </div>
-      <div class="svc-block">
-        <h3>Contact Us</h3>
-        <p>Questions about these Terms can be sent to <a href="mailto:info@mangaldoshpandit.com">info@mangaldoshpandit.com</a> or <a href="tel:+919303208558">+91 93032 08558</a>.</p>
-      </div>
+  <section class="section legal-section">
+    <div class="wrap legal-layout">
+      <aside class="legal-toc" aria-label="On this page">
+        <div class="legal-toc-title">On this page</div>
+        <button type="button" data-target="tc-1">1. Acceptance</button>
+        <button type="button" data-target="tc-2">2. About this Website</button>
+        <button type="button" data-target="tc-3">3. Enquiries &amp; bookings</button>
+        <button type="button" data-target="tc-4">4. Your responsibilities</button>
+        <button type="button" data-target="tc-5">5. Fees &amp; payment</button>
+        <button type="button" data-target="tc-6">6. Nature of services</button>
+        <button type="button" data-target="tc-7">7. Website use</button>
+        <button type="button" data-target="tc-8">8. Intellectual property</button>
+        <button type="button" data-target="tc-9">9. Third-party links</button>
+        <button type="button" data-target="tc-10">10. Liability</button>
+        <button type="button" data-target="tc-11">11. Law &amp; disputes</button>
+        <button type="button" data-target="tc-12">12. Changes &amp; contact</button>
+        <div class="legal-toc-title legal-toc-other">Other policies</div>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#refund-policy">Refund &amp; Cancellation</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </aside>
+      <article class="legal-body">
+        <div class="legal-summary">
+          <h3>In short</h3>
+          <ul>
+            <li>This Website gives information about our pujas and lets you contact Acharya Ji. Sending an enquiry does not confirm a booking.</li>
+            <li>Bookings and payments are agreed directly with Acharya Ji.</li>
+            <li>Pujas are spiritual practices. We perform them sincerely, but we cannot guarantee any particular result.</li>
+            <li>Please don't copy our photos or text without permission.</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="tc-1">
+          <h3>1. Acceptance of Terms</h3>
+          <p>By accessing or using mangalkaalsarpdoshujjain.com ("Website"), or by booking a service with Acharya Brajesh Vyas Ji ("we", "us", "our"), you agree to these Terms &amp; Conditions, our <a href="#privacy-policy">Privacy Policy</a>, our <a href="#refund-policy">Refund &amp; Cancellation Policy</a> and our <a href="#disclaimer">Disclaimer</a>. If you do not agree, please do not use the Website. You are always welcome to contact Acharya Ji by phone instead.</p>
+        </div>
+
+        <div class="svc-block" id="tc-2">
+          <h3>2. About This Website</h3>
+          <p>This Website provides information about, and a way to enquire about, the traditional Vedic puja, anushthan and consultation services offered by Acharya Brajesh Vyas Ji in Ujjain, Madhya Pradesh. These include Mangal Kaal Sarp Dosh Nivaran, Mangal Bhat Puja, Rudrabhishek and other Vedic pujas and anushthans.</p>
+          <p>This Website is run independently by Acharya Ji. It is not the official website of, and is not run by, Shri Mangalnath Mandir, Shri Mahakaleshwar Temple, any temple trust or any government body.</p>
+        </div>
+
+        <div class="svc-block" id="tc-3">
+          <h3>3. Enquiries &amp; Bookings</h3>
+          <p>Submitting the enquiry form, sending a WhatsApp message or calling us is an enquiry, not a confirmed booking. A puja or consultation is confirmed only when you and Acharya Ji have directly agreed on the service, date, muhurat, location, fees and any advance payment. Dates and muhurats depend on the panchang and on availability, especially during festivals and peak periods such as Shravan.</p>
+        </div>
+
+        <div class="svc-block" id="tc-4">
+          <h3>4. Your Responsibilities</h3>
+          <ul>
+            <li>Provide accurate details (names, gotra, birth details, contact number) needed for the puja or consultation.</li>
+            <li>Arrive on time for in-person pujas, and follow any instructions given for the ritual, such as dress code or fasting guidance, if you choose to.</li>
+            <li>Respect temple rules, other devotees and the sanctity of the puja place.</li>
+            <li>Tell us in good time if you need to reschedule or cancel.</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="tc-5">
+          <h3>5. Fees &amp; Payment</h3>
+          <p>Fees (dakshina), samagri costs and any other charges are explained to you before you confirm a booking, and may differ depending on the puja, the number of pandits, its duration and the samagri required. No payment is collected through this Website. Payment terms, rescheduling, cancellation and refunds are covered by our <a href="#refund-policy">Refund &amp; Cancellation Policy</a>.</p>
+        </div>
+
+        <div class="svc-block" id="tc-6">
+          <h3>6. Nature of Vedic Puja &amp; Astrology Services</h3>
+          <p>The pujas, anushthans and astrological consultations described on this Website are traditional spiritual and religious practices based on Vedic scriptures and belief. They are performed with श्रद्धा and the prescribed विधि-विधान. We do not claim, promise or guarantee any specific outcome, result or benefit, whether in health, marriage, career, finances, legal matters or otherwise. Nothing on this Website or said during a consultation replaces professional medical, legal, financial or psychological advice. Please read our <a href="#disclaimer">Disclaimer</a>.</p>
+        </div>
+
+        <div class="svc-block" id="tc-7">
+          <h3>7. Acceptable Use of the Website</h3>
+          <p>You agree not to misuse the Website. In particular, you agree not to:</p>
+          <ul>
+            <li>Send false, misleading or abusive enquiries, or pretend to be someone else.</li>
+            <li>Try to disrupt, hack or overload the Website, or use automated tools to scrape its content.</li>
+            <li>Use the Website, or Acharya Ji's name, to deceive others or for any unlawful purpose.</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="tc-8">
+          <h3>8. Intellectual Property</h3>
+          <p>The text, photographs, logo, graphics and design of this Website belong to Acharya Brajesh Vyas Ji / Mangal Kaal Sarp Dosh Ujjain, unless stated otherwise, and are protected by Indian copyright and trademark law. You may view and share links to the Website for personal use. You may not copy, republish or use our content or images commercially without written permission.</p>
+        </div>
+
+        <div class="svc-block" id="tc-9">
+          <h3>9. Third-Party Services &amp; Links</h3>
+          <p>The Website links to, and uses, third-party services such as WhatsApp, Google Translate and Google Analytics. Your use of those services is governed by their own terms and policies. We are not responsible for their content, availability or practices.</p>
+        </div>
+
+        <div class="svc-block" id="tc-10">
+          <h3>10. Limitation of Liability</h3>
+          <p>The Website and its content are provided "as is". We try to keep information accurate and up to date, but we do not warrant that it is complete or error-free, or that the Website will always be available. To the fullest extent permitted by law, Acharya Brajesh Vyas Ji is not liable for any indirect, incidental or consequential loss arising from your use of the Website or from decisions you make based on its content or on a consultation. Our total liability for any booked service will not exceed the amount you paid for that service. Nothing in these Terms limits any liability that cannot be excluded under Indian law, including your rights under the Consumer Protection Act, 2019.</p>
+        </div>
+
+        <div class="svc-block" id="tc-11">
+          <h3>11. Governing Law &amp; Disputes</h3>
+          <p>These Terms are governed by the laws of India. If you have a concern, please contact us first so we can try to resolve it amicably. Any dispute that cannot be resolved this way will be subject to the exclusive jurisdiction of the courts at Ujjain, Madhya Pradesh.</p>
+        </div>
+
+        <div class="svc-block" id="tc-12">
+          <h3>12. Changes to These Terms &amp; Contact</h3>
+          <p>We may update these Terms from time to time. The "Last updated" date at the top of this page shows the latest version, and continuing to use the Website after a change means you accept the updated Terms.</p>
+          <p>Phone / WhatsApp: <a href="tel:+919303208558">+91 93032 08558</a><br>
+          Email: <a href="mailto:vyasbrajesh297@gmail.com">vyasbrajesh297@gmail.com</a><br>
+          Address: Mangaldham, Near Mangalnath Mandir, Ankpat Marg, Ujjain, MP 456010</p>
+        </div>
+
+        <div class="legal-help">
+          <div>
+            <h4>Have a question before booking?</h4>
+            <p>Acharya Ji is happy to explain any part of these terms.</p>
+          </div>
+          <div class="legal-help-actions">
+            <a href="tel:+919303208558" class="btn btn-primary"><svg class="btn-icon"><use href="#i-phone"/></svg> Call +91 93032 08558</a>
+            <a href="https://wa.me/919303208558?text=Namaste%20Pandit%20Ji%2C%20I%20have%20a%20question%20about%20booking%20a%20puja." class="btn btn-wa" target="_blank" rel="noopener"><svg class="btn-icon"><use href="#i-wa"/></svg> WhatsApp</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================
+     PAGE: DISCLAIMER
+     ============================================ -->
+<main class="page legal-page" id="page-disclaimer" data-page="disclaimer">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="#home">Home</a><svg><use href="#i-arrow"/></svg><span>Disclaimer</span></div>
+      <div class="eyebrow eyebrow-center">Legal</div>
+      <h2>Disclaimer</h2>
+      <p class="lede">Please read this before booking a puja or relying on any astrological guidance from this Website.</p>
+      <div class="legal-meta"><span>Last updated: 7 December 2026</span><span>Applies to: all content &amp; services</span></div>
+    </div>
+  </section>
+  <section class="section legal-section">
+    <div class="wrap legal-layout">
+      <aside class="legal-toc" aria-label="On this page">
+        <div class="legal-toc-title">On this page</div>
+        <button type="button" data-target="dc-1">1. Spiritual services</button>
+        <button type="button" data-target="dc-2">2. No guaranteed results</button>
+        <button type="button" data-target="dc-3">3. Not professional advice</button>
+        <button type="button" data-target="dc-4">4. Independent website</button>
+        <button type="button" data-target="dc-5">5. Content &amp; images</button>
+        <button type="button" data-target="dc-6">6. Beware of impersonation</button>
+        <button type="button" data-target="dc-7">7. Testimonials</button>
+        <button type="button" data-target="dc-8">8. Contact</button>
+        <div class="legal-toc-title legal-toc-other">Other policies</div>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#terms-conditions">Terms &amp; Conditions</a>
+        <a href="#refund-policy">Refund &amp; Cancellation</a>
+      </aside>
+      <article class="legal-body">
+        <div class="legal-summary">
+          <h3>In short</h3>
+          <ul>
+            <li>Pujas and astrology are matters of faith and tradition. Results cannot be guaranteed.</li>
+            <li>They are not a substitute for a doctor, lawyer, financial adviser or counsellor.</li>
+            <li>This is Acharya Ji's own independent website, not a temple or government website.</li>
+            <li>Our only official number is +91 93032 08558.</li>
+          </ul>
+        </div>
+
+        <div class="svc-block" id="dc-1">
+          <h3>1. Spiritual &amp; Religious Services</h3>
+          <p>The pujas, anushthans, jaap, havan and astrological consultations offered by Acharya Brajesh Vyas Ji are traditional Hindu spiritual and religious practices based on Vedic scriptures and Jyotish Shastra. Information on this Website about doshas (such as Mangal Dosh or Kaal Sarp Dosh), their effects and their remedies reflects these traditional beliefs. It is shared for religious and informational purposes.</p>
+        </div>
+
+        <div class="svc-block" id="dc-2">
+          <h3>2. No Guarantee of Results</h3>
+          <p>Every puja is performed with sincerity, devotion and the prescribed विधि-विधान. But the benefits of any puja, remedy or astrological guidance depend on faith, individual circumstances and many factors beyond anyone's control. <strong>We do not promise or guarantee any specific outcome</strong>, such as marriage, childbirth, recovery from illness, career success, financial gain, or a legal or other result, within any timeframe.</p>
+        </div>
+
+        <div class="svc-block" id="dc-3">
+          <h3>3. Not a Substitute for Professional Advice</h3>
+          <p>Nothing on this Website, and nothing said during a consultation, is medical, psychological, legal, financial or other professional advice. Please do not stop or delay medical treatment, legal action or financial decisions because of an astrological reading or a puja. For health, legal, financial or emotional concerns, always consult a qualified professional. If you are in distress, please reach out to a doctor or a mental health helpline straight away.</p>
+        </div>
+
+        <div class="svc-block" id="dc-4">
+          <h3>4. Independent Website</h3>
+          <p>This Website is run independently by Acharya Brajesh Vyas Ji to share information about his own services. It is <strong>not</strong> the official website of, and is not endorsed by or affiliated with, Shri Mangalnath Mandir, Shri Mahakaleshwar Jyotirlinga Temple, any temple committee or trust, or any government authority. Temple names and images are used only to describe where pujas are performed. Temple timings, entry rules and fees are set by the relevant temple authorities and may change.</p>
+        </div>
+
+        <div class="svc-block" id="dc-5">
+          <h3>5. Content &amp; Images</h3>
+          <p>We try to keep information on this Website accurate, but descriptions of pujas, their procedures, duration and samagri are general and may differ for each booking. Photographs show past pujas, temple settings and puja arrangements for illustration, and your puja's actual setup may look different. The final details of every puja are confirmed with you directly.</p>
+        </div>
+
+        <div class="svc-block" id="dc-6">
+          <h3>6. Beware of Impersonation</h3>
+          <p>Acharya Ji's only official contact number is <a href="tel:+919303208558">+91 93032 08558</a>. We are not responsible for payments made to, or promises made by, anyone who claims to represent Acharya Ji through any other number, website or social media account. If you're unsure, please call us on the official number to check before you pay.</p>
+        </div>
+
+        <div class="svc-block" id="dc-7">
+          <h3>7. Testimonials &amp; Experiences</h3>
+          <p>Any experiences shared by devotees reflect their personal beliefs and circumstances. They are not typical results and do not guarantee that you will have a similar experience.</p>
+        </div>
+
+        <div class="svc-block" id="dc-8">
+          <h3>8. Contact</h3>
+          <p>If you have questions about this Disclaimer, please contact us:</p>
+          <p>Phone / WhatsApp: <a href="tel:+919303208558">+91 93032 08558</a><br>
+          Email: <a href="mailto:vyasbrajesh297@gmail.com">vyasbrajesh297@gmail.com</a><br>
+          Address: Mangaldham, Near Mangalnath Mandir, Ankpat Marg, Ujjain, MP 456010</p>
+        </div>
+
+        <div class="legal-help">
+          <div>
+            <h4>Not sure which puja is right for you?</h4>
+            <p>Talk to Acharya Ji first. There's no obligation to book.</p>
+          </div>
+          <div class="legal-help-actions">
+            <a href="tel:+919303208558" class="btn btn-primary"><svg class="btn-icon"><use href="#i-phone"/></svg> Call +91 93032 08558</a>
+            <a href="https://wa.me/919303208558?text=Namaste%20Pandit%20Ji%2C%20I%20would%20like%20guidance%20on%20a%20puja%20in%20Ujjain." class="btn btn-wa" target="_blank" rel="noopener"><svg class="btn-icon"><use href="#i-wa"/></svg> WhatsApp</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 </main>
@@ -2862,7 +3292,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      ============================================ -->
 <div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" aria-hidden="true">
   <div class="popup-card">
-    <button class="popup-close" id="popupClose" aria-label="Close" data-i18n="popup_close">
+    <button class="popup-close" id="popupClose" aria-label="Close">
       <svg><use href="#i-x"/></svg>
     </button>
     <div class="popup-visual">
@@ -2934,6 +3364,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#refund-policy">Refund Policy</a>
       <span aria-hidden="true">·</span>
       <a href="#terms-conditions">Terms &amp; Conditions</a>
+      <span aria-hidden="true">·</span>
+      <a href="#disclaimer">Disclaimer</a>
     </div>
     <div class="footer-bottom">
       <div>© 2026 Mangal Kaal Sarp Dosh Ujjain. All rights reserved.</div>
@@ -2975,7 +3407,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.querySelectorAll('[data-nav]').forEach(function(l) {
       l.classList.toggle('active', l.getAttribute('data-nav') === hash);
     });
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     setupReveal();
     updateTitleAndTrack(target, hash);
   }
@@ -3090,6 +3522,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
 
   // ============ FAQ ============
+  // ============ POLICY PAGES: table of contents ============
+  // Uses buttons + scrollIntoView (not #anchors), because the hash drives the page router.
+  document.querySelectorAll('.legal-toc button[data-target]').forEach(function(b) {
+    b.addEventListener('click', function() {
+      var el = document.getElementById(b.getAttribute('data-target'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var tocObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) {
+        if (!en.isIntersecting) return;
+        var page = en.target.closest('.legal-page');
+        if (!page) return;
+        page.querySelectorAll('.legal-toc button').forEach(function(b) {
+          b.classList.toggle('active', b.getAttribute('data-target') === en.target.id);
+        });
+      });
+    }, { rootMargin: '-120px 0px -65% 0px' });
+    document.querySelectorAll('.legal-body .svc-block[id]').forEach(function(s) { tocObs.observe(s); });
+  }
+
   document.querySelectorAll('.faq-q').forEach(function(q) {
     q.addEventListener('click', function() {
       var item = q.closest('.faq-item');

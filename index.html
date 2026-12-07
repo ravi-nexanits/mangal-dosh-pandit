@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KWWLCPDB');</script>
-<!-- End Google Tag Manager -->
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9M7MVF50P6"></script>
 <script>
@@ -1756,10 +1749,6 @@ a[href^="tel:"] .btn-icon, .header-call-icon svg, .hero-call-icon svg, .call-flo
 </style>
 </head>
 <body>
-    <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KWWLCPDB"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -2798,7 +2787,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <ul>
             <li>We only collect what you choose to share with us: your name, phone number and puja details.</li>
             <li>We do not take payments on this website, and we never sell your information.</li>
-            <li>We use Google Analytics and Google Tag Manager to see how visitors use the site, which places cookies in your browser.</li>
+            <li>We use Google Analytics to see how visitors use the site, which places cookies in your browser.</li>
             <li>You can ask us at any time to see, correct or delete your details.</li>
           </ul>
         </div>
@@ -2846,7 +2835,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <thead><tr><th>Name / service</th><th>Purpose</th><th>Duration</th></tr></thead>
               <tbody>
                 <tr><td><strong>Google Analytics 4</strong> (<code>_ga</code>, <code>_ga_*</code>)</td><td>Counts visits and measures how pages and buttons are used, anonymously.</td><td>Up to 2 years</td></tr>
-                <tr><td><strong>Google Tag Manager</strong></td><td>Loads and manages our measurement and advertising tags. It may load Google Ads conversion tags that set their own cookies.</td><td>Per tag</td></tr>
                 <tr><td><strong>Google Translate</strong> (<code>googtrans</code>)</td><td>Remembers the language you selected for the translated page.</td><td>Session</td></tr>
                 <tr><td><code>mksd_lang</code> (local storage)</td><td>Remembers your chosen display language.</td><td>Until cleared</td></tr>
                 <tr><td><code>mksd_popup_seen</code> (session storage)</td><td>Stops the enquiry pop-up from appearing again during your visit.</td><td>Until the tab is closed</td></tr>
@@ -2861,7 +2849,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>The Website uses the following third-party services. Each one handles data under its own privacy policy, which we do not control:</p>
           <ul>
             <li><strong>WhatsApp (Meta Platforms):</strong> carries messages you choose to send us. <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp Privacy Policy</a></li>
-            <li><strong>Google Analytics, Google Tag Manager, Google Translate and Google Fonts (Google LLC):</strong> analytics, tag management, page translation and fonts. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a></li>
+            <li><strong>Google Analytics, Google Translate and Google Fonts (Google LLC):</strong> analytics, page translation and fonts. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a></li>
             <li><strong>Your phone carrier:</strong> handles phone calls you make to us.</li>
           </ul>
         </div>
@@ -3413,20 +3401,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   window.addEventListener('hashchange', route);
 
-  // ============ ANALYTICS (GA4 via gtag + GTM via dataLayer) ============
-  // Every event goes to GA4 directly (gtag) and is also pushed to the dataLayer as a
-  // plain {event: ...} object, so GTM-KWWLCPDB can use "Custom Event" triggers on it.
+  // ============ ANALYTICS (GA4 G-9M7MVF50P6 via gtag) ============
   var BASE_TITLE = document.title;
   var lastTrackedPage = null;
   function track(name, params) {
-    params = params || {};
-    try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {}
-    try {
-      window.dataLayer = window.dataLayer || [];
-      var obj = { event: name };
-      for (var k in params) obj[k] = params[k];
-      window.dataLayer.push(obj);
-    } catch (e) {}
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
   }
   window.trackEvent = track;
 
@@ -3443,7 +3422,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           page_path: hash === 'home' ? '/' : '/' + hash
         });
       }
-      window.dataLayer.push({ event: 'virtual_page_view', page_name: hash, page_title: document.title });
     } catch (e) {}
   }
 
